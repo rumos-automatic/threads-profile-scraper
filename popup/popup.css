@@ -1,0 +1,314 @@
+/* ═══════════════════════════════════════════
+   Threads Scraper — Precision Dark UI
+   ═══════════════════════════════════════════ */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-void: #06060a;
+  --bg-base: #0b0b10;
+  --bg-surface: #101018;
+  --bg-elevated: #181822;
+  --border: rgba(255, 255, 255, 0.055);
+  --border-focus: rgba(255, 255, 255, 0.12);
+  --text-primary: #eaeaf2;
+  --text-secondary: #6a6a7e;
+  --text-muted: #3a3a4a;
+  --accent-white: #ffffff;
+  --accent-glow: rgba(255, 255, 255, 0.04);
+  --danger: #ef4444;
+  --danger-soft: #fca5a5;
+  --danger-surface: rgba(239, 68, 68, 0.06);
+  --danger-border: rgba(239, 68, 68, 0.15);
+  --radius-lg: 12px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+  --transition-fast: 0.12s ease;
+  --transition-base: 0.2s ease;
+}
+
+body {
+  width: 320px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-void);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Noise overlay for texture ── */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: overlay;
+}
+
+.container {
+  padding: 18px 20px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+h1 {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.header-tag {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
+/* ── Accent line ── */
+.accent-line {
+  height: 1px;
+  margin-bottom: 16px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 15%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.06) 85%,
+    transparent 100%
+  );
+}
+
+/* ── Status area ── */
+#status-area {
+  margin-bottom: 14px;
+}
+
+.username {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  margin-bottom: 3px;
+}
+
+.message {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  letter-spacing: 0.005em;
+}
+
+/* ── Stats panel ── */
+.stats {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 14px;
+  overflow: hidden;
+  transition: border-color var(--transition-base);
+}
+
+.stats:hover {
+  border-color: var(--border-focus);
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 14px;
+}
+
+.stat-row + .stat-row {
+  border-top: 1px solid var(--border);
+}
+
+.stat-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
+}
+
+.stat-label svg {
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
+.stat-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* ── Buttons ── */
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  flex: 1;
+  padding: 11px 16px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  text-align: center;
+  transition:
+    background var(--transition-fast),
+    box-shadow var(--transition-base),
+    transform var(--transition-fast),
+    opacity var(--transition-base);
+  position: relative;
+  user-select: none;
+}
+
+.btn-icon {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-right: 5px;
+  opacity: 0.75;
+}
+
+.btn:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Start button — white on dark */
+.btn-start {
+  background: #fff;
+  color: #09090b;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-start:not(:disabled):hover {
+  background: #f4f4f5;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    0 8px 24px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.btn-start:not(:disabled):active {
+  background: #e4e4e7;
+  transform: translateY(0);
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.4),
+    inset 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition-duration: 0.05s;
+}
+
+/* Stop button — danger */
+.btn-stop {
+  background: var(--danger);
+  color: #fff;
+  box-shadow:
+    0 1px 2px rgba(239, 68, 68, 0.5),
+    0 4px 12px rgba(239, 68, 68, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.btn-stop:hover {
+  background: #dc2626;
+  box-shadow:
+    0 2px 4px rgba(239, 68, 68, 0.5),
+    0 8px 24px rgba(239, 68, 68, 0.2);
+  transform: translateY(-1px);
+}
+
+.btn-stop:active {
+  background: #c62222;
+  transform: translateY(0);
+  transition-duration: 0.05s;
+}
+
+/* ── Error panel ── */
+.error {
+  margin-top: 12px;
+  padding: 10px 13px;
+  background: var(--danger-surface);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-sm);
+  color: var(--danger-soft);
+  font-size: 12px;
+  line-height: 1.55;
+  letter-spacing: 0.005em;
+}
+
+/* ── Pulse animation — enhanced ── */
+.pulsing {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ── Scrollbar (if content overflows) ── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}

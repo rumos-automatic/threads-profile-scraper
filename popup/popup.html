@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="noise-overlay"></div>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img class="brand-icon" src="../icons/icon48.png" width="20" height="20" alt="">
+        <h1>Threads Scraper</h1>
+      </div>
+      <div class="header-tag">v1.0</div>
+    </header>
+
+    <div class="accent-line"></div>
+
+    <div id="status-area">
+      <div id="username-display" class="username">---</div>
+      <div id="message" class="message">ページを確認中...</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-row">
+        <span class="stat-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          取得済み
+        </span>
+        <span id="post-count" class="stat-value">0件</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          スクロール
+        </span>
+        <span id="scroll-status" class="stat-value">待機中</span>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button id="btn-start" class="btn btn-start" disabled>
+        <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        スクレイピング開始
+      </button>
+      <button id="btn-stop" class="btn btn-stop" style="display:none;">
+        <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+        停止
+      </button>
+    </div>
+
+    <div id="error-area" class="error" style="display:none;"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
